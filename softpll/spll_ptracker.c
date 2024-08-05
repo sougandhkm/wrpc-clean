@@ -12,7 +12,15 @@
 #include "softpll_ng.h"
 
 static int tag_ref = -1;
-
+static int enable_print = 0;
+void set_enable_print(int enable){
+	enable_print = enable;
+}
+int32_t to_picos(int32_t units)
+{
+	return (int32_t) (((int64_t) units *
+			   (int64_t) CLOCK_PERIOD_PICOSECONDS) >> HPLL_N);
+}
 void ptracker_init(struct spll_ptracker_state *s, int id, int num_avgs)
 {
 	s->id = id;
@@ -81,6 +89,10 @@ int ptrackers_update(struct spll_ptracker_state *ptrackers, int tag,
 			s->ready = 1;
 			s->acc = 0;
 			s->avg_count = 0;
+			if (enable_print){
+				uint32_t tics = timer_get_tics();
+				pp_printf("Tics: %d: Port %d, phase_val (ps) %d\n",tics,source,to_picos(s->phase_val));	
+			}		
 		}
 	}
 

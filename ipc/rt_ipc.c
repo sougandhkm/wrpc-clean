@@ -203,11 +203,30 @@ static int rts_enable_ptracker_func(const struct minipc_pd *pd, uint32_t *args, 
     *(int *) ret = 0;
     return 0;
 }
+static int rts_enable_ptracker_rge_func(const struct minipc_pd *pd, uint32_t *args, void *ret)
+{
+	
+
+	pp_printf("Enabling= %d phase logging @ port %d (wri%d)\n",(int) args[1], (int)args[0] + 1, (int)args[0] + 1);
+
+	pstate.ipc_count++;
+
+	// Enable the target port to start track (if its not alread enabled)
+	spll_enable_ptracker((int)args[0], (int)args[1]);
+
+	//Enable our loghing functions
+	set_enable_print((int) args[1]);
+	
+    *(int *) ret = 0;
+    return 0;
+}
 
 
 static int rts_set_average_samples_func(const struct minipc_pd *pd, uint32_t *args, void *ret)
 {
 	pstate.ipc_count++;
+	pp_printf("Setting navg @ port %d (wri%d) %d\n,", (int)args[0] + 1, (int)args[0] + 1,(int)args[1]);
+
 	spll_set_ptracker_average_samples((int)args[0], (int)args[1]);
     *(int *) ret = 0;
     return 0;
@@ -239,14 +258,16 @@ int rtipc_init(void)
 	rtipc_rts_enable_ptracker_struct.f = rts_enable_ptracker_func;
 	rtipc_rts_debug_command_struct.f = rts_debug_command_func;
 	rtipc_rts_set_average_samples_struct.f = rts_set_average_samples_func;
-	
+	rtipc_rts_enable_ptracker_rge_struct.f = rts_enable_ptracker_rge_func;
+
 	minipc_export(server, &rtipc_rts_set_mode_struct);
 	minipc_export(server, &rtipc_rts_get_state_struct);
 	minipc_export(server, &rtipc_rts_lock_channel_struct);
-  minipc_export(server, &rtipc_rts_adjust_phase_struct);
-  minipc_export(server, &rtipc_rts_enable_ptracker_struct);
-  minipc_export(server, &rtipc_rts_debug_command_struct);
-  minipc_export(server, &rtipc_rts_set_average_samples_struct);
+	minipc_export(server, &rtipc_rts_adjust_phase_struct);
+	minipc_export(server, &rtipc_rts_enable_ptracker_struct);
+	minipc_export(server, &rtipc_rts_debug_command_struct);
+	minipc_export(server, &rtipc_rts_set_average_samples_struct);
+	minipc_export(server, &rtipc_rts_enable_ptracker_rge_struct);
 
 
 	return 0;
