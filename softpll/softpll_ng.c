@@ -470,7 +470,6 @@ void spll_set_ptracker_average_samples(int channel, int nsamples)
 {
 	struct softpll_state *s = (struct softpll_state *) &softpll;
 	struct spll_ptracker_state *pt = &s->ptrackers[channel];
-	pp_printf("Setting navg @ port %d (wri%d) %d\n,", (int)args[0] + 1, (int)args[0] + 1,(int)args[1]);
 
 	disable_irq();
 	pt->preserve_sign = 0;
