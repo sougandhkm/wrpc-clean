@@ -1,4 +1,4 @@
-Changes for Time-Scale Functions
+## Modifications for time-scale generation functionality.
 
 Only minimal modifications were made to accommodate the new time-scale utilities.
 
